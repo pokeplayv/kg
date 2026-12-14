@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101013">
+  <title>Покер на новом уровне</title>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2704938816591826');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2704938816591826&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #101013;
+      --surface: #19191e;
+      --white: #f1eee9;
+      --muted: #929097;
+      --red: #bd3048;
+      --line: rgba(255,255,255,.12);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background geometry */
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(189,48,72,.12);
+      border-radius: 50%;
+      right: -310px;
+      top: -180px;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(255,255,255,.045);
+      border-radius: 50%;
+      right: -210px;
+      top: -80px;
+      pointer-events: none;
+    }
+
+    .background-suit {
+      position: fixed;
+      left: -65px;
+      bottom: -155px;
+      font-size: 430px;
+      line-height: 1;
+      font-family: Georgia, serif;
+      color: rgba(189,48,72,.045);
+      transform: rotate(-15deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+      padding: 65px 70px;
+      border: 1px solid var(--line);
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.035),
+        rgba(255,255,255,.008)
+      );
+    }
+
+    .top-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 75px;
+    }
+
+    .top-line::before,
+    .top-line::after {
+      content: "";
+      height: 1px;
+      background: var(--line);
+      flex: 1;
+    }
+
+    .suits {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      letter-spacing: 8px;
+      color: var(--red);
+      padding-left: 8px;
+    }
+
+    .content {
+      max-width: 760px;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(43px, 7vw, 82px);
+      line-height: .98;
+      letter-spacing: -3px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    h1 span {
+      color: var(--red);
+      display: block;
+      margin-top: 10px;
+    }
+
+    .description {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.85;
+      letter-spacing: .15px;
+      border-left: 2px solid var(--red);
+      padding-left: 22px;
+    }
+
+    .button-wrap {
+      margin-top: 55px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      padding: 21px 36px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      border: 1px solid var(--red);
+      transition: .3s ease;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .bottom-line {
+      margin-top: 65px;
+      height: 1px;
+      background: var(--line);
+      position: relative;
+    }
+
+    .bottom-line::after {
+      content: "♠";
+      position: absolute;
+      right: 0;
+      top: -15px;
+      background: var(--bg);
+      padding-left: 15px;
+      color: var(--red);
+      font-size: 23px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 600px) {
+      body {
+        padding: 17px;
+      }
+
+      .container {
+        padding: 45px 25px;
+      }
+
+      .top-line {
+        margin-bottom: 58px;
+      }
+
+      .suits {
+        font-size: 21px;
+        letter-spacing: 5px;
+      }
+
+      h1 {
+        font-size: clamp(39px, 11vw, 58px);
+        letter-spacing: -2px;
+        line-height: 1.02;
+        margin-bottom: 27px;
+      }
+
+      .description {
+        font-size: 15px;
+        line-height: 1.75;
+        padding-left: 16px;
+      }
+
+      .button-wrap {
+        margin-top: 40px;
+      }
+
+      .button {
+        width: 100%;
+        min-width: 0;
+        padding: 21px 15px;
+      }
+
+      .bottom-line {
+        margin-top: 55px;
+      }
+
+      .background-suit {
+        font-size: 280px;
+        left: -45px;
+        bottom: -80px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-suit">♠</div>
+
+  <main class="container">
+
+    <div class="top-line">
+      <div class="suits">♠ ♥ ♣ ♦</div>
+    </div>
+
+    <section class="content">
+
+      <h1>
+        ПОКЕР НА НОВОМ
+        <span>УРОВНЕ. ТВОИ ПРАВИЛА.</span>
+      </h1>
+
+      <p class="description">
+        Открой мир настоящего онлайн-покера.
+        Продумывай стратегию, принимай решения
+        и совершенствуй свою игру в сообществе единомышленников.
+      </p>
+
+      <div class="button-wrap">
+        <a
+          class="button"
+          href="https://t.me/+dm8CamG_BfljODEy"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="if(typeof fbq==='function') fbq('track','Lead');"
+        >
+          ВОЙТИ В ИГРУ
+        </a>
+      </div>
+
+    </section>
+
+    <div class="bottom-line"></div>
+
+  </main>
+
+</body>
+</html>
